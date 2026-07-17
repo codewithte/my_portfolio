@@ -16,6 +16,7 @@
     --text-base: 1rem;
     --text-lg: 1.25rem;
     --text-xl: 1.5rem;
+    --text-xll: 1.75rem;
     --text-big: 2rem;
     --line-height: 1.6;
     --padding-container: 2rem 4rem;
@@ -107,14 +108,21 @@ header{
     50%{background-position: 100% 50%;}
     100%{background-position: 0% 50% ;}
 }
+nav{
+    max-width: 60%;
+    /* width: 50%; */
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
 nav :is(button,h1,.night-mode){
     display: none;
 }
 nav a{
     font-family: 'Poppin-Bold';
     text-decoration: none;
-    font-size: 18px;
-    padding: 0 var(--text-base);
+    font-size: var(--text-lg);
+    padding: 0 10px;
     color: whitesmoke;
     transition: all 0.5s ease;
 }
@@ -488,13 +496,13 @@ svg path{
     line-height: 26px;
 }
 .number-container h1{
-    font-size: 30px;
+    font-size: var(--text-xll);
     padding-bottom: 0;
     margin: 0;
 }
 .number-container p{
     padding: 0;
-    font-size: 14px;
+    font-size: var(--text-sm);
 }
 
 
@@ -523,14 +531,12 @@ svg path{
     gap: 10px;
     padding: 20px 0;
     flex-wrap: wrap;
-    
 }
 .skill{
     padding: 10px;
     border-radius: 8px;
     background: #090f20 ;
     border: #1e293b solid 1px;
-
 }
 .header-skill{
     display: flex;

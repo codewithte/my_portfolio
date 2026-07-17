@@ -175,8 +175,8 @@ const skills = [
     {lang:"HTML",img:"html.png", percent:"75%", color:'barColor1'},
     {lang:"CSS",img:"css.png", percent:"65%", color:'barColor2'},
     {lang:"Javascript",img:"js.png", percent:"45%", color:'barColor3'},
-    {lang:"Typescript",img:"ts.png", percent:"10%", color:'barColor4'},
-    {lang:"Angular",img:"angular.png", percent:"8%", color:'barColor5'},
+    {lang:"Typescript",img:"ts.png", percent:"30%", color:'barColor4'},
+    {lang:"Angular",img:"angular.png", percent:"30%", color:'barColor5'},
     {lang:"Tailwinds",img:"tailwind.png", percent:"20%", color:'barColor6'},
     {lang:"React",img:"react.png", percent:"2%", color:'barColor7'},
     {lang:"Vite",img:"Vite.png", percent:"0%", color:'barColor8'}

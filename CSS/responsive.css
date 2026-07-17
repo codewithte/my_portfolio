@@ -14,15 +14,8 @@
   html{
     font-size: 14px;
   }
-  header{
-    padding: 0 1.7rem;
-  }
-  .portfolio{
-    font-size: 28px;
-  }
   nav a{
-    /* font-size: 14px; */
-      padding: 0 0.5rem;
+      /* padding: 0 0.5rem; */
   }
   .profileNtext{
     flex-direction: column;
@@ -32,7 +25,7 @@
     padding-right: 10px;
   }
   nav{
-    display: block;
+    display: flex;
   }
   #navTitle{
     display: none;
@@ -118,8 +111,13 @@
   :eoot{
     --sizes: 300px;
   }
+  html{
+    font-size: 12px;
+  }
   main{
-    padding: 100px 28px;
+    /* padding: 100px 28px; */
+    padding-left: 20px;
+    padding-right: 20px;
   }
   .profile img{
     width: 330px;
@@ -134,11 +132,14 @@
   :root{
     --sizes: 300px
   }
+  html{
+    font-size: 10px;
+  }
   header{
     padding: 0 1rem;
   }
   main{
-    padding: 100px 18px;
+    /* padding: 100px 18px; */
   }
   .profileNtext{
     margin-bottom: 30px;
