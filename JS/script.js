@@ -1,5 +1,5 @@
 const typing = document.getElementById("typingAnimation");
-const word = ["Frontend Developer","Backend Developer","UX/Ui Designer","Youtuber"];
+const word = ["Frontend Developer","Backend Developer"];
 let isDeleting = false;
 let i=0;
 let j=0;
@@ -25,187 +25,91 @@ function type(){
 }
 type();
 
-const toggleNights = document.querySelectorAll('.mode');
-toggleNights.forEach(toggle=>{
-    toggle.addEventListener('click',()=>{
-        const modeIcons = document.querySelectorAll('.moon-icon');
-        if(toggle.checked){
-            document.body.classList.remove("dark-mode-off");
-            modeIcons.forEach(modeIcon =>{
-                modeIcon.classList.remove("fa-sun");
-                modeIcon.classList.add("fa-moon");
-            })
-            toggleNights.forEach(togg =>{
-                togg.checked = true;
-            })
-        } else {
-            document.body.classList.add("dark-mode-off");
-            modeIcons.forEach(modeIcon =>{
-                modeIcon.classList.add("fa-sun");
-                modeIcon.classList.remove("fa-moon");
-            })
-            toggleNights.forEach(togg =>{
-                togg.checked = false;
-            })
-        }
-    })
-});
-
-const menuIcon = document.getElementById("menu-icon");
-const nav = document.getElementById("nav");
-const navTitle = document.getElementById("navTitle");
-menuIcon.addEventListener('click', ()=>{
-    nav.classList.add("show");
-    navTitle.classList.add("show");
-
-});
-const closeIcons = document.getElementById("closeIcon");
-closeIcons.addEventListener("click",()=>{
-    nav.classList.remove("show");
-})
-
+const avatar = document.getElementById('avatar');
 const iconJS = document.querySelector('.js');
-const barPercent = document.querySelector('.skill-container');
 const observer = new IntersectionObserver((entries)=>{
     entries.forEach(entry =>{
-        if(entry.isIntersecting){
-            if(entry.target.classList.contains('skill-container')){
-                const animations = document.querySelectorAll('.bar-percentage');
-                animations.forEach(Animation =>{
-                    Animation.classList.add('animation');
-                })
-            } else if(entry.target.classList.contains('js')){
-                entry.target.classList.add('rotatejs');
-            }
-        } else{
-            entry.target.classList.remove('rotatejs');
+        if(entry.target === avatar){
+            entry.target.classList.toggle('popUp', entry.isIntersecting);
+        }
+
+        if(entry.target === iconJS){
+            entry.target.classList.toggle('rotatejs', entry.isIntersecting);
         }
     });
 }, {threshold: 0.5})
 observer.observe(iconJS);
-observer.observe(barPercent);  
+observer.observe(avatar);
 
+// Hero Section skill
+const language = [
+    {image: "angular.webp", skill: "Angular"},
+    {image: "js.webp", skill: "JavaScript"},
+    {image: "node-js.webp", skill: "Node.js"},
+    {image: "mongodb.webp", skill: "MongoDB"}
+]
 
-// Oberve About me Part
-const aboutmeText = document.querySelector('.aboutme-text');
-const aboutmeTitle = document.querySelector('.aboutMeTitle');
-const aboutmetext = document.querySelector('.aboutMeText');
-const aboutmeNumber = document.querySelector('.number-container');
-
-const observeAboutMe = new IntersectionObserver((entries)=>{
-    entries.forEach(entry =>{
-        if(entry.isIntersecting){
-            aboutmeTitle.classList.add('popDown');
-            aboutmetext.classList.add('popLeft');
-            aboutmeNumber.classList.add('popUp');
-
-        }
-    })
+const langContainer = document.getElementById('languageContainer');
+language.forEach(l=>{
+    const skill = document.createElement("div");
+    skill.classList.add('block-language');
+    skill.innerHTML = `
+        <img src="./images/skill-logo/${l.image}" alt="#">
+        ${l.skill}
+    `;
+    langContainer.appendChild(skill);
 })
-observeAboutMe.observe(aboutmeTitle);
 
+const hamburger = document.getElementById("hamburger");
+const navLinks = document.getElementById("navLinks");
 
+function closeMenu(){
+    navLinks.classList.remove("active");
+    hamburger.innerHTML = '<i class="fa-solid fa-bars"></i>';
+    hamburger.setAttribute("aria-expanded", "false");
+    hamburger.setAttribute("aria-label", "Open navigation");
+}
 
+hamburger.addEventListener("click", ()=>{
+    navLinks.classList.toggle("active");
 
-// Oberve My Skill
-const mySkill = document.querySelector('.MySkill');
-const myskillText = document.querySelector('.myskillText');
-const observeSkill = new IntersectionObserver((entries)=>{
-    entries.forEach(entry=>{
-        if(entry.isIntersecting){
-            // alert("hi");
-            myskillText.classList.add('popUp');
-        }
-    })
+    const isOpen = navLinks.classList.contains("active");
+
+    hamburger.setAttribute("aria-expanded", isOpen);
+    hamburger.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation" : "Open navigation"
+    );
+
+    hamburger.innerHTML = isOpen
+        ? '<i class="fa-solid fa-xmark"></i>'
+        : '<i class="fa-solid fa-bars"></i>';
 });
-observeSkill.observe(mySkill);
 
-//Generate Project
-const project = [
-    {title:"CRUD Form",img:"crudForm.png",Des:"POS System with create, update, delete, add",lang:["Boostrap","Javascript"], linkCode: "https://github.com/codewithte/CRUD_Form", linkDemo: "https://crud-form-beta.vercel.app/"},
-    {title:"E-Commerce",img:"shop.png",Des:"E-Commerce platform: Selling Product",lang:["HTML","CSS"], linkCode: "https://github.com/codewithte/TeTech", linkDemo: "https://codewithte.github.io/TeTech/"},
-    {title:"Login Form",img:"Login-Form.png",Des:"Login Form",lang:["HTML","CSS"], linkCode: "https://github.com/codewithte/CRUD_Form", linkDemo: "https://crud-form-beta.vercel.app/"},
-    {title:"Form",img:"crudForm.png",Des:"POS System with create, update, delete, add",lang:["Boostrap","Javascript","Angular"], linkCode: "https://github.com/codewithte/CRUD_Form", linkDemo: "https://crud-form-beta.vercel.app/"}
-];
-const projectContainer = document.querySelector('.project-container');
-project.forEach(p=>{
-    const project = document.createElement("div");
-    project.classList.add('project');
-    // project.classList.add('popUp');
-    const lang = p.lang.map(language => `<span>${language}</span>`).join("");
+navLinks.querySelectorAll("a").forEach(link =>{
+    link.addEventListener("click", closeMenu);
+});
 
-    project.innerHTML = `
-        <div class="pic"><img src="images/project/${p.img}"></div>
-        <div class="projectDetail">
-            <div class="projectTitle">${p.title}</div>
-            <div class="projectDes">${p.Des}</div>
-            <div class="projectLang">
-                ${lang}
-            </div>
-            <div class="projectBtn">
-                <a href="${p.linkCode}" target="_blank" rel="noopener noreferrer">
-                    <i class="fa-brands fa-github"></i>Code
-                </a>
-                <a href="${p.linkDemo}" target="_blank" rel="noopener noreferrer">
-                    <i class="fa-solid fa-circle-play"></i>Live Demo
-                </a>
-            </div>
-        </div>
-        </div>
-    `;
-    projectContainer.appendChild(project);
-})
-const projects = document.querySelectorAll('.project');
-// Oberve My Project
-const myproject = document.querySelector('.myproject');
-const myprojectText = document.querySelector('.myprojectText');
-const oberveMyProject = new IntersectionObserver(entries=>{
+
+const sections = document.querySelectorAll('section');
+const navs = document.querySelectorAll('.nav');
+
+const obser = new IntersectionObserver((entries)=>{
     entries.forEach(entry=>{
         if(entry.isIntersecting){
-            myprojectText.classList.add('popUp');
-            setTimeout(()=> projects.forEach(p=>{
-                p.classList.add('popUp')
-            }), 150)
+            navs.forEach(link=>{
+                link.classList.remove('active');
+            });
+            const activeLink = document.querySelector(
+                `a[href="#${entry.target.id}"]`
+            );
+            activeLink?.classList.add('active');
         }
-    })
+    });
+},{
+    threshold: 0.5
+});
+
+sections.forEach(section=>{
+    obser.observe(section);
 })
-oberveMyProject.observe(myproject);
-
-const skills = [
-    {lang:"HTML",img:"html.png", percent:"75%", color:'barColor1'},
-    {lang:"CSS",img:"css.png", percent:"65%", color:'barColor2'},
-    {lang:"Javascript",img:"js.png", percent:"45%", color:'barColor3'},
-    {lang:"Typescript",img:"ts.png", percent:"30%", color:'barColor4'},
-    {lang:"Angular",img:"angular.png", percent:"30%", color:'barColor5'},
-    {lang:"Tailwinds",img:"tailwind.png", percent:"20%", color:'barColor6'},
-    {lang:"React",img:"react.png", percent:"2%", color:'barColor7'},
-    {lang:"Vite",img:"Vite.png", percent:"0%", color:'barColor8'}
-];
-const skillContainer = document.querySelector('.skill-container');
-skills.forEach(skill=>{
-    const container = document.createElement('div');
-    container.classList.add('skill')
-    container.innerHTML=`
-        <div class="header-skill">
-            <div class="logo-skill"><img src="images/skill-logo/${skill.img}"></div>
-            <div class="text-skill">${skill.lang}</div>
-        </div>
-        <div class="body-skill" style="--percent: ${skill.percent};">
-            <div class="skill-bar">
-                <div class="proficiency">Proficiency</div>
-                <div class="percentage" >${skill.percent}</div>
-            </div>
-            <div class="bar-percentage ${skill.color}"></div>
-        </div>
-    `;
-    skillContainer.appendChild(container);
-})
-
-
-
-
-
-
-
-
-
