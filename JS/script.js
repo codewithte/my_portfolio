@@ -63,6 +63,88 @@ language.forEach(l=>{
 const hamburger = document.getElementById("hamburger");
 const navLinks = document.getElementById("navLinks");
 
+
+const projectContainer = document.querySelector('.project-grid');
+const projects = [
+    {
+        img: "login-project.png",
+        isInDevelopment: true,
+        title: "Class Management System (login)",
+        description: "A web application for manging classes, students, and course record.",
+        language: ["Angular", "Express.js", "MongoDB"],
+        linkDemo: "",
+        linkCode: "https://github.com/codewithte/class_management_system"
+    },
+    {
+        img: "restaurant.png",
+        isInDevelopment: true,
+        title: "Restaurant Management System",
+        description: "A system for managing menus, orders, tables, and daily sales in a restaurant.",
+        language: ["Angular", "Node.js", "MongoDB"],
+        linkDemo: "",
+        linkCode: "https://github.com/codewithte/restaurant_management"
+    },
+    {
+        img: "portfolio.png",
+        isInDevelopment: false,
+        title: "Personal Portfolio (ZenCode)",
+        description: "My personal portfolio website to showcase my profile, skills, and projects.",
+        language: ["HTML", "CSS", "JavaScript"],
+        linkDemo: "",
+        linkCode: "https://github.com/codewithte/my_portfolio"
+    },
+    {
+        img: "crudForm.webp",
+        isInDevelopment: false,
+        title: "CRUD Form",
+        description: "Using function create, read, update, and delete.",
+        language: ["HTML", "CSS", "JavaScript"],
+        linkDemo: "https://crud-form-beta.vercel.app/",
+        linkCode: "https://github.com/codewithte/CRUD_Form"
+    },
+    {
+        img: "portfolio1.png",
+        isInDevelopment: false,
+        title: "Old Portfolio (ZenCode)",
+        description: "y personal portfolio website to showcase my profile, skills, and projects.",
+        language: ["HTML", "CSS", "JavaScript"],
+        linkDemo: "https://portfolio-chi-ten-60.vercel.app/",
+        linkCode: "https://github.com/codewithte/portfolio"
+    }
+];
+
+projects.forEach(p=>{
+    const projectCard = document.createElement("article");
+    projectCard.classList.add("project-card");
+    projectCard.classList.add("view-popup");
+    const lang = p.language.map(l=> `<span>${l}</span>`).join("");
+    projectCard.innerHTML = `
+        <div class="project-image">
+            <img src="images/projects/${p.img}">
+            ${p.isInDevelopment ? '<span class="project-status notyet">In Development</span>' : '<span class="project-status completed">Completed</span>' }
+        </div>
+
+        <div class="project-info">
+            <h3>${p.title}</h3>
+            <p>
+             ${p.description}
+            </p>
+
+            <div class="project-tech">
+            ${lang}
+            </div>
+
+            <div class="project-links">
+            ${!p.linkDemo ? "" : `<a href="${p.linkDemo}" target="_blank"><i class="fa-solid fa-play"></i> View Demo </a>`}
+            ${!p.linkCode ? "" : `<a href="${p.linkCode}" target="_blank">
+                  <i class="fa-brands fa-github"></i> Code
+                </a>`}
+            </div>
+        </div>     
+        `;
+    projectContainer.appendChild(projectCard);
+})
+
 function closeMenu(){
     navLinks.classList.remove("active");
     hamburger.innerHTML = '<i class="fa-solid fa-bars"></i>';

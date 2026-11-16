@@ -517,12 +517,19 @@ main{
 
 .project-links a {
     color: var(--text-primary);
-    font-size: 0.85rem;
+    font-size: clamp(0.85rem, 4vw, 1.1rem);
     font-weight: 500;
+    text-decoration: none;
+    border: solid 1px var(--secondary-text);
+    border-radius: 10px;
+    padding: 5px 10px;
 }
 
 .project-links a:hover {
-    color: var(--primary);
+    border: none;
+    color: #090f20;
+    background-color: var(--second-background);
+    
 }
 
 
